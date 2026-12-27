@@ -1,0 +1,28 @@
+/* One continuous natural top-edge garland, with intact ornaments and no animation. */
+.otz-holiday.holiday-garland {
+  position: relative;
+  height: 48px;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.otz-holiday.holiday-garland::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: url("/assets/holiday-garland-2026.svg") center top / auto 56px repeat-x;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .otz-holiday.holiday-garland { height: clamp(32px, 10.5vw, 55px); }
+  .otz-holiday.holiday-garland::after {
+    height: auto;
+    aspect-ratio: 1200 / 155;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+}
