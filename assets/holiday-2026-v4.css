@@ -1,0 +1,56 @@
+/* Two asymmetric natural fir corners, anchored inside the existing public header.
+   Zero layout height: no extra stripe, no interaction interception, no clipped baubles. */
+.otz-holiday.holiday-garland {
+  position: relative;
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.otz-holiday.holiday-garland::before,
+.otz-holiday.holiday-garland::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 3 / 2;
+  background: url("/assets/holiday-fir-2026.svg") top right / contain no-repeat;
+  pointer-events: none;
+}
+.otz-holiday.holiday-garland::before {
+  top: -8px;
+  left: 0;
+  width: clamp(80px, calc(85vw - 969px), 220px);
+  transform: scaleX(-1);
+}
+.otz-holiday.holiday-garland::after {
+  top: -9px;
+  right: 0;
+  width: clamp(74px, calc(100vw - 1140px), 260px);
+}
+@media (max-width: 900px) {
+  .otz-holiday.holiday-garland::before { width: min(100px, 28vw); top: -2px; background-position: calc(100% + 8px) top; }
+  .otz-holiday.holiday-garland::after { width: min(105px, 29vw); top: -14px; background-position: calc(100% + 8px) top; }
+}
+
+/* Approved richer mobile decoration: one transparent, asymmetric paired image.
+   The original header geometry stays untouched. The soft opening keeps the wordmark clear. */
+@media (max-width: 520px) {
+  .otz-holiday.holiday-garland::before { display: none; }
+  .otz-holiday.holiday-garland::after {
+    top: clamp(-46px, calc(63px - 21.3vw), -16px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    background: url("/assets/holiday-rich-corners-2026.svg") center top / contain no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 22% 13% at 20% 43%, transparent 0 65%, #000 100%);
+    mask-image: radial-gradient(ellipse 22% 13% at 20% 43%, transparent 0 65%, #000 100%);
+  }
+  header:has(> .otz-holiday) .logo,
+  header:has(> .otz-holiday) .brand,
+  header:has(> .otz-holiday) .back,
+  header:has(> .otz-holiday) .menu-toggle {
+    position: relative;
+    z-index: 1;
+  }
+}
